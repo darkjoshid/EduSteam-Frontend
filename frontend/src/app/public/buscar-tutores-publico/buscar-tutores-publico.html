@@ -1,0 +1,61 @@
+<section class="es-page es-container">
+  <div class="es-page-header">
+    <div>
+      <h1>Nuestros tutores</h1>
+      <p>Explora el catálogo de tutores verificados de EduSteam.</p>
+    </div>
+  </div>
+
+  <div class="es-filters es-card">
+    <mat-form-field appearance="outline">
+      <mat-label>Materia</mat-label>
+      <input matInput [(ngModel)]="materia" placeholder="Ej. Matemáticas" (keyup.enter)="cargar()" />
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nivel escolar</mat-label>
+      <mat-select [(ngModel)]="nivel">
+        <mat-option [value]="null">Todos</mat-option>
+        @for (n of niveles; track n) {
+          <mat-option [value]="n">Nivel {{ n }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" (click)="cargar()">Buscar</button>
+    <button mat-button (click)="limpiar()">Limpiar</button>
+  </div>
+
+  @if (cargando()) {
+    <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+  } @else if (tutores().length === 0) {
+    <div class="es-empty">No se encontraron tutores con esos criterios.</div>
+  } @else {
+    <div class="es-tutor-grid">
+      @for (tutor of tutores(); track tutor.idTutor) {
+        <div class="es-tutor-card es-card">
+          <div class="es-tutor-avatar">{{ tutor.nombreTutor.charAt(0) }}</div>
+          <h3>{{ tutor.nombreTutor }}</h3>
+          <div class="es-tutor-rating">
+            <mat-icon>star</mat-icon>
+            {{ tutor.calificacion ? tutor.calificacion.toFixed(1) : 'Nuevo' }}
+            <span class="es-dot">·</span>
+            {{ tutor.aniosExperiencia }} años de experiencia
+          </div>
+          @if (tutor.biografia) {
+            <p class="es-tutor-bio">{{ tutor.biografia }}</p>
+          }
+          <div class="es-tutor-chips">
+            @for (a of tutor.asignaturas; track a.idAsignatura) {
+              <span class="es-chip">{{ a.nombre }} · N{{ a.nivel }}</span>
+            }
+          </div>
+          <a routerLink="/login" mat-stroked-button color="primary" class="es-tutor-cta">
+            Reservar sesión
+          </a>
+        </div>
+      }
+    </div>
+  }
+</section>

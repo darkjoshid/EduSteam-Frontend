@@ -1,0 +1,117 @@
+<section class="es-auth-page">
+  <header class="es-auth-topbar">
+    <a routerLink="/" class="es-topbar-brand">
+      <mat-icon class="es-brain-logo">psychology</mat-icon>
+      <span>EduSteam</span>
+    </a>
+  </header>
+
+  <div class="es-auth-split">
+    <aside class="es-auth-left">
+      <div class="es-left-badge">
+        <mat-icon>psychology</mat-icon>
+      </div>
+      <h2>Bienvenido de vuelta</h2>
+      <p>
+        Accede a tus tutorías, materiales y seguimiento académico desde un solo lugar
+      </p>
+    </aside>
+
+    <main class="es-auth-right">
+      <div class="es-form-box">
+        <h1>Iniciar sesión</h1>
+        <p class="es-auth-sub">Ingresa tus credenciales para continuar</p>
+
+        <form [formGroup]="formulario" (ngSubmit)="enviar()">
+          @if (errorLogin()) {
+            <p class="es-error-servidor" role="alert" aria-live="polite">{{ errorLogin() }}</p>
+          }
+          <div class="es-field-group">
+            <label class="es-label" for="usuarioInput">CORREO ELECTRÓNICO</label>
+            <div class="es-dark-input-wrap">
+              <input
+                id="usuarioInput"
+                type="text"
+                formControlName="nombreUsuario"
+                autocomplete="username"
+                aria-label="Correo electrónico o nombre de usuario"
+                [attr.aria-invalid]="formulario.controls.nombreUsuario.invalid && formulario.controls.nombreUsuario.touched"
+              />
+            </div>
+            @if (formulario.controls.nombreUsuario.touched && formulario.controls.nombreUsuario.hasError('required')) {
+              <p class="es-mensaje-validacion" role="alert">Ingresa tu correo electrónico o nombre de usuario.</p>
+            }
+          </div>
+
+          <div class="es-field-group">
+            <div class="es-label-row">
+              <label class="es-label" for="claveInput">CONTRASEÑA</label>
+              
+            </div>
+            <div class="es-dark-input-wrap">
+              <input
+                id="claveInput"
+                [type]="ocultarClave() ? 'password' : 'text'"
+                formControlName="contrasenia"
+                autocomplete="current-password"
+                aria-label="Contraseña"
+                [attr.aria-invalid]="formulario.controls.contrasenia.invalid && formulario.controls.contrasenia.touched"
+              />
+              <button
+                type="button"
+                class="es-eye-btn"
+                (click)="ocultarClave.set(!ocultarClave())"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                <mat-icon>{{ ocultarClave() ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+            </div>
+            @if (formulario.controls.contrasenia.touched && formulario.controls.contrasenia.hasError('required')) {
+              <p class="es-mensaje-validacion" role="alert">Ingresa tu contraseña.</p>
+            }
+          </div>
+
+          <label class="es-remember">
+            <input type="checkbox" checked />
+            <span>Recordar mi sesión</span>
+          </label>
+
+          <div class="es-submit-wrap">
+            <button type="submit" class="es-btn-ingresar" [disabled]="cargando()">
+              @if (cargando()) {
+                <mat-spinner diameter="20" />
+              } @else {
+                INGRESAR
+              }
+            </button>
+          </div>
+        </form>
+
+        <div class="es-divider">
+          <span>o continúa con</span>
+        </div>
+
+        <div class="es-social-grid">
+          <button type="button" class="es-social-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#111827" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+            </svg>
+            <span>Google</span>
+          </button>
+
+          <button type="button" class="es-social-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="#000000" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+            </svg>
+            <span>Apple</span>
+          </button>
+        </div>
+
+        <p class="es-auth-switch">
+          ¿No tienes cuenta? <a routerLink="/registro">Regístrate gratis</a>
+        </p>
+        <a routerLink="/" class="es-volver-inicio">← Volver al inicio</a>
+      </div>
+    </main>
+  </div>
+</section>

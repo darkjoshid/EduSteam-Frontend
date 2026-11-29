@@ -1,0 +1,53 @@
+<section class="es-page">
+  <div class="es-page-header">
+    <div>
+      <h1>Progreso académico</h1>
+      <p>Calificaciones y notas de avance registradas por los tutores.</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="abrirFormulario(null)">
+      <mat-icon>add</mat-icon>
+      Registrar progreso
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+  } @else {
+    <div class="es-card es-table-wrap">
+      <table mat-table [dataSource]="progresos()">
+        <ng-container matColumnDef="nombreEstudiante">
+          <th mat-header-cell *matHeaderCellDef>Estudiante</th>
+          <td mat-cell *matCellDef="let p">{{ p.nombreEstudiante }}</td>
+        </ng-container>
+        <ng-container matColumnDef="nombreAsignatura">
+          <th mat-header-cell *matHeaderCellDef>Asignatura</th>
+          <td mat-cell *matCellDef="let p">{{ p.nombreAsignatura }}</td>
+        </ng-container>
+        <ng-container matColumnDef="calificacion">
+          <th mat-header-cell *matHeaderCellDef>Calificación</th>
+          <td mat-cell *matCellDef="let p">{{ p.calificacion }}</td>
+        </ng-container>
+        <ng-container matColumnDef="notasProgreso">
+          <th mat-header-cell *matHeaderCellDef>Notas</th>
+          <td mat-cell *matCellDef="let p">{{ p.notasProgreso || '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let p">
+            <button mat-icon-button matTooltip="Editar" (click)="abrirFormulario(p)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Eliminar" (click)="eliminar(p)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+      </table>
+      @if (progresos().length === 0) {
+        <div class="es-empty">No hay registros de progreso académico.</div>
+      }
+    </div>
+  }
+</section>

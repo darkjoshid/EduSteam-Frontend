@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap');
+:host { display:block; font-family:'Inter',sans-serif; color:#161d46; }
+.es-stats-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.es-stat-card {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px !important;
+}
+
+.es-stat-card mat-icon {
+  background: #eef1f8;
+  color: #3f5185;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.es-stat-card div {
+  display: flex;
+  flex-direction: column;
+}
+
+.es-stat-card strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.es-stat-card span {
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.es-section-title {
+  font-size: 16px;
+  margin: 8px 0 14px;
+}
+
+.es-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.es-quick-card {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #161d46;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.es-quick-card mat-icon {
+  color: #3f5185;
+}
+
+.es-quick-card:hover {
+  border-color: #3f5185;
+}
+
+.es-sesiones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.es-sesion-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.es-sesion-fecha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.es-sesion-fecha mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.es-sesion-card strong {
+  font-size: 15px;
+}
+
+.es-sesion-card span {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.es-badge {
+  align-self: flex-start;
+  margin-top: 6px;
+  background: #eef1f8;
+  color: #3f5185;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .es-stats-cards, .es-quick-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.es-stat-card, .es-quick-card, .es-sesion-card {
+  border: 1px solid #e5e7eb; border-radius: 12px;
+  background: #fff; box-shadow: 0 4px 16px rgba(20,27,65,.045);
+}
+.es-section-title { font-family:'Lora',Georgia,serif; color:#141b41; }
+.es-quick-card:hover { box-shadow:0 8px 22px rgba(20,27,65,.08); transform:translateY(-1px); }
+@media (max-width: 560px) { .es-stats-cards, .es-quick-grid { grid-template-columns:1fr; } }
+
+.es-dash-shell { width:100%; }
+.es-dash-container { width:100%; max-width:1320px; margin:0 auto; }
+.es-inicio-cabecera { margin-bottom:26px; }
+.es-inicio-saludo { margin:0 0 6px; color:#7c6ba0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.es-inicio-cabecera h1 { margin:0 0 8px; color:#141b41; font-family:'Lora',Georgia,serif; font-size:28px; }
+.es-inicio-cabecera p:last-child { margin:0; color:#6b7280; font-size:14px; }
+.es-cargando-inicio { display:flex; justify-content:center; padding:56px 0; }
+.es-sin-sesiones { padding:22px; border:1px dashed #cbd2e2; border-radius:12px; color:#6b7280; background:#fff; }
+@media (max-width:600px) { .es-inicio-cabecera h1 { font-size:23px; } }
+:host ::ng-deep .mat-drawer {
+  background-color: #161d46 !important;
+  color: #ffffff !important;
+}
+
+:host ::ng-deep .mat-drawer a,
+:host ::ng-deep .mat-drawer .mat-mdc-list-item,
+:host ::ng-deep .mat-drawer .mdc-list-item__primary-text,
+:host ::ng-deep .mat-drawer .mat-mdc-list-item-unscoped-content,
+:host ::ng-deep .mat-drawer span {
+  color: #e2e8f0 !important;
+  font-weight: 500;
+}
+
+:host ::ng-deep .mat-drawer mat-icon {
+  color: #cbd5e1 !important;
+}
+
+:host ::ng-deep .mat-drawer a:hover,
+:host ::ng-deep .mat-drawer .mat-mdc-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+:host ::ng-deep .mat-drawer a:hover .mdc-list-item__primary-text,
+:host ::ng-deep .mat-drawer a:hover span,
+:host ::ng-deep .mat-drawer a:hover mat-icon,
+:host ::ng-deep .mat-drawer .active .mdc-list-item__primary-text,
+:host ::ng-deep .mat-drawer .active span,
+:host ::ng-deep .mat-drawer .active mat-icon {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+:host ::ng-deep .mat-drawer .active {
+  background-color: #3f5185 !important;
+  border-radius: 8px;
+}

@@ -1,0 +1,40 @@
+<section class="es-page">
+  <div class="es-page-header">
+    <div>
+      <h1>Mis hijos</h1>
+      <p>Estudiantes bajo tu cuidado registrados en EduSteam.</p>
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+  } @else if (hijos().length === 0) {
+    <div class="es-empty es-card">
+      Aún no tienes hijos vinculados a tu cuenta. Pide al administrador que los asocie a tu perfil.
+    </div>
+  } @else {
+    <div class="es-hijos-grid">
+      @for (h of hijos(); track h.idEstudiante) {
+        <div class="es-card es-hijo-card">
+          <div class="es-hijo-avatar">{{ h.nombreEstudiante.charAt(0) }}</div>
+          <h3>{{ h.nombreEstudiante }}</h3>
+          <div class="es-hijo-meta">
+            <mat-icon>school</mat-icon>
+            Nivel {{ h.nivelEscolar }} · {{ h.edad }} años
+          </div>
+          @if (h.escuela) {
+            <div class="es-hijo-meta">
+              <mat-icon>apartment</mat-icon>
+              {{ h.escuela }}
+            </div>
+          }
+          <mat-chip-set>
+            <mat-chip [class]="h.estado === 1 ? 'es-chip-ok' : 'es-chip-off'">
+              {{ h.estado === 1 ? 'Activo' : 'Inactivo' }}
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+      }
+    </div>
+  }
+</section>

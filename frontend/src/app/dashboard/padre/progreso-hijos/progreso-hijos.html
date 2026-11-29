@@ -1,0 +1,65 @@
+<section class="es-page">
+  <div class="es-page-header">
+    <div>
+      <h1>Progreso de mis hijos</h1>
+      <p>Consulta el avance académico registrado por los tutores.</p>
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+  } @else if (hijos().length === 0) {
+    <div class="es-empty es-card">
+      No tienes hijos registrados en la plataforma.
+    </div>
+  } @else {
+    <div class="es-card es-selector">
+      <mat-form-field appearance="outline" class="es-full">
+        <mat-label>Selecciona un hijo</mat-label>
+        <mat-select [ngModel]="hijoSeleccionado()" (ngModelChange)="seleccionarHijo($event)">
+          @for (h of hijos(); track h.idEstudiante) {
+            <mat-option [value]="h.idEstudiante">{{ h.nombreEstudiante }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (hijoSeleccionado()) {
+      @if (cargandoProgreso()) {
+        <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+      } @else {
+        @if (promedio()) {
+          <div class="es-card es-promedio-card">
+            <mat-icon>military_tech</mat-icon>
+            <div>
+              <strong>{{ promedio() }}</strong>
+              <span>Promedio general</span>
+            </div>
+          </div>
+        }
+
+        <div class="es-card es-table-wrap">
+          <table mat-table [dataSource]="progresos()">
+            <ng-container matColumnDef="nombreAsignatura">
+              <th mat-header-cell *matHeaderCellDef>Asignatura</th>
+              <td mat-cell *matCellDef="let p">{{ p.nombreAsignatura }}</td>
+            </ng-container>
+            <ng-container matColumnDef="calificacion">
+              <th mat-header-cell *matHeaderCellDef>Calificación</th>
+              <td mat-cell *matCellDef="let p">{{ p.calificacion }}</td>
+            </ng-container>
+            <ng-container matColumnDef="notasProgreso">
+              <th mat-header-cell *matHeaderCellDef>Notas</th>
+              <td mat-cell *matCellDef="let p">{{ p.notasProgreso || '—' }}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+            <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+          </table>
+          @if (progresos().length === 0) {
+            <div class="es-empty">Aún no hay progreso registrado para este estudiante.</div>
+          }
+        </div>
+      }
+    }
+  }
+</section>

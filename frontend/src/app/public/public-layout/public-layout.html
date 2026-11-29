@@ -1,0 +1,103 @@
+<header class="es-nav">
+  <div class="es-container es-nav-inner">
+    <a routerLink="/" class="es-brand">
+      <mat-icon class="es-brand-icon">psychology</mat-icon>
+      <span>EduSteam</span>
+    </a>
+
+    <nav class="es-nav-links">
+      <a routerLink="/">Inicio</a>
+      <a routerLink="/tutores">Nuestros Maestros</a>
+      <a href="#funciones" (click)="menuAbierto = false">Funciones</a>
+      <a href="#funciones" (click)="menuAbierto = false">Recursos</a>
+      <a href="#nosotros" (click)="menuAbierto = false">Sobre nosotros</a>
+    </nav>
+
+    <div class="es-nav-actions">
+      @if (auth.estaAutenticado()) {
+        <button mat-flat-button class="es-btn-nav-dark" (click)="irADashboard()">
+          <mat-icon>dashboard</mat-icon>
+          Mi panel
+        </button>
+        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Cuenta">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <div class="es-menu-user">
+            <strong>{{ auth.usuario()?.nombreCompleto }}</strong>
+            <span>{{ auth.usuario()?.nombreRol }}</span>
+          </div>
+          <button mat-menu-item (click)="cerrarSesion()">
+            <mat-icon>logout</mat-icon>
+            Cerrar sesión
+          </button>
+        </mat-menu>
+      } @else {
+        <div class="es-lang-pill">
+          <mat-icon>language</mat-icon>
+          <span>ES</span>
+          <mat-icon class="es-chevron">expand_more</mat-icon>
+        </div>
+        <a routerLink="/login" class="es-btn-nav-dark">Iniciar sesión</a>
+      }
+    </div>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="es-footer">
+  <div class="es-container es-footer-grid">
+    <div class="es-footer-brand">
+      <h3>EduSteam</h3>
+      <p>
+        Conectamos estudiantes con tutores verificados para aprender a su propio ritmo, en cualquier momento y lugar.
+      </p>
+      <div class="es-footer-socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+
+    <div class="es-footer-col">
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/tutores">Nuestros Maestros</a></li>
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a routerLink="/tutores">Buscar Tutores</a></li>
+      </ul>
+    </div>
+
+    <div class="es-footer-col">
+      <h4>Compañía</h4>
+      <ul>
+        <li><a href="#nosotros">Sobre nosotros</a></li>
+        <li><a href="#funciones">Recursos</a></li>
+        <li><a href="#nosotros">Preguntas frecuentes</a></li>
+        <li><a routerLink="/login">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="es-footer-newsletter">
+      <h4>Mantente al día</h4>
+      <p>Recibe consejos de estudio y novedades de la plataforma en tu correo.</p>
+      <form class="es-newsletter-form" (submit)="$event.preventDefault()">
+        <input type="email" placeholder="Tu correo electrónico" />
+        <button type="submit" aria-label="Suscribirse">→</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="es-container es-footer-bottom">
+    <span>© 2026 EduSteam. Todos los derechos reservados.</span>
+    <div class="es-footer-legal">
+      <a href="#">Términos de uso</a>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Política de cookies</a>
+    </div>
+  </div>
+</footer>

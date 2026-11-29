@@ -1,0 +1,44 @@
+
+:host { display:block; }
+.sesiones-resumen { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:20px 0; }
+.sesion-indicador { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:17px 20px; box-shadow:0 4px 16px rgba(20,27,65,.045); display:flex; flex-direction:column; gap:7px; }
+.sesion-indicador span { color:#64708a; font-size:12px; font-weight:600; }
+.sesion-indicador strong { color:#161d46; font-family:'Lora',Georgia,serif; font-size:27px; line-height:1.1; }
+.sesiones-panel-calendario { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(250px,.85fr); background:#fff; border:1px solid #e5e7eb; border-radius:16px; box-shadow:0 5px 20px rgba(20,27,65,.05); overflow:hidden; margin-bottom:26px; }
+.calendario-contenido { padding:22px; min-width:0; }
+.calendario-cabecera { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+.calendario-cabecera h2,.sesiones-listado-titulo h2 { margin:4px 0; color:#141b41; font:600 20px 'Lora',Georgia,serif; }
+.calendario-cabecera p,.sesiones-listado-titulo p { margin:0; color:#667085; font-size:12px; }
+.calendario-etiqueta { color:#7c6ba0; font-size:10px; font-weight:800; letter-spacing:1px; }
+.calendario-controles { display:flex; align-items:center; gap:5px; color:#161d46; white-space:nowrap; }
+.calendario-controles strong { min-width:115px; text-align:center; text-transform:capitalize; font-size:13px; }
+.calendario-cuadricula { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+.calendario-dia-semana { text-align:center; padding:8px 2px; color:#667085; font-size:10px; font-weight:800; text-transform:uppercase; }
+.calendario-dia { position:relative; min-height:66px; border:1px solid transparent; border-radius:9px; background:#f8fafc; color:#263247; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:4px; padding:8px 2px; cursor:pointer; transition:background .15s,border-color .15s; }
+.calendario-dia:hover { background:#eef1f8; border-color:#cbd2e2; }
+.calendario-dia.otro-mes { opacity:.35; }
+.calendario-dia.dia-seleccionado { background:#e9edf8; border-color:#3f5185; color:#161d46; font-weight:800; }
+.calendario-dia.dia-con-sesiones { background:#f1f3fa; }
+.calendario-dia small { color:#3f5185; font-size:9px; line-height:1.2; text-align:center; }
+.calendario-dia i,.leyenda-pendiente,.leyenda-seleccion { width:6px; height:6px; border-radius:50%; background:#7c6ba0; position:absolute; bottom:5px; }
+.calendario-dia i { background:#3f5185; }
+.calendario-leyenda { display:flex; flex-wrap:wrap; gap:16px; margin-top:14px; color:#667085; font-size:10px; }
+.calendario-leyenda span { display:flex; align-items:center; gap:7px; }
+.calendario-leyenda i { position:static; display:inline-block; flex:0 0 7px; }
+.leyenda-seleccion { background:#7c6ba0; }
+.agenda-dia { background:#f8fafc; border-left:1px solid #e9edf3; padding:24px 20px; }
+.agenda-dia h3 { margin:7px 0 18px; color:#161d46; font:600 16px 'Lora',Georgia,serif; text-transform:capitalize; }
+.agenda-vacia { min-height:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#8791a5; text-align:center; }
+.agenda-vacia mat-icon { width:34px; height:34px; font-size:34px; color:#aab3c5; }
+.agenda-vacia p { font-size:12px; }
+.agenda-sesion { display:flex; flex-direction:column; gap:7px; background:#fff; border:1px solid #e5e7eb; border-left:3px solid #3f5185; border-radius:10px; padding:12px; margin-bottom:10px; box-shadow:0 2px 8px rgba(20,27,65,.035); }
+.agenda-hora { display:flex; align-items:center; gap:5px; color:#4b538a; font-size:11px; font-weight:700; }
+.agenda-hora mat-icon { width:15px; height:15px; font-size:15px; }
+.agenda-sesion strong { color:#161d46; font-size:13px; }
+.agenda-sesion>span:not(.agenda-estado) { color:#667085; font-size:11px; }
+.agenda-estado { align-self:flex-start; border-radius:20px; padding:4px 8px; background:#eef1f8; color:#3f5185; font-size:9px; font-weight:800; }
+.agenda-estado.es-chip-ok { background:#e8f4ed; color:#237348; }
+.agenda-estado.es-chip-off { background:#fcebea; color:#a33b36; }
+.sesiones-listado-titulo { margin:22px 0 12px; }
+@media(max-width:900px) { .sesiones-panel-calendario { grid-template-columns:1fr; } .agenda-dia { border-left:0; border-top:1px solid #e9edf3; } }
+@media(max-width:600px) { .sesiones-resumen { grid-template-columns:1fr; gap:10px; } .calendario-contenido { padding:14px; } .calendario-cabecera { align-items:flex-start; flex-direction:column; } .calendario-controles { width:100%; justify-content:space-between; } .calendario-dia { min-height:54px; } .calendario-dia small { font-size:8px; } }

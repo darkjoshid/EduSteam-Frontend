@@ -1,0 +1,204 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Inter,
+    density: 0,
+  ));
+  --es-navy: #3f5185;
+  --es-navy-dark: #141b41;
+  --es-blue: #3f5185;
+  --es-blue-light: #edf1fa;
+  --es-amber: #ffb020;
+  --es-ink: #161d46;
+  --es-muted: #596579;
+  --es-border: #e5e7eb;
+  --es-bg: #f8fafc;
+  --es-success: #1f9d55;
+  --es-danger: #d6453d;
+  --es-radius: 14px;
+  --es-shadow: 0 10px 30px rgba(15, 47, 82, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Inter', Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--es-bg);
+  color: var(--es-ink);
+}
+
+h1, h2, h3, h4, .es-display {
+  font-family: 'Lora', Georgia, serif;
+}
+
+a {
+  color: var(--es-blue);
+}
+
+.es-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.es-card {
+  background: #fff;
+  border: 1px solid var(--es-border);
+  border-radius: var(--es-radius);
+  box-shadow: var(--es-shadow);
+}
+
+.es-page {
+  padding: 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.es-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.es-page-header h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+
+.es-page-header p {
+  margin: 0;
+  color: var(--es-muted);
+  font-size: 14px;
+}
+
+.es-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--es-radius);
+}
+
+table.mat-mdc-table {
+  width: 100%;
+}
+
+.es-empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--es-muted);
+}
+
+.es-chip-ok {
+  background: #e3f6ea !important;
+  color: var(--es-success) !important;
+}
+
+.es-chip-off {
+  background: #fdeceb !important;
+  color: var(--es-danger) !important;
+}
+
+.es-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+
+@media (max-width: 640px) {
+  .es-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.es-full {
+  grid-column: 1 / -1;
+}
+
+.es-spinner-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.mat-mdc-snack-bar-container.es-snack-success .mdc-snackbar__surface {
+  background: var(--es-success) !important;
+}
+
+.mat-mdc-snack-bar-container.es-snack-error .mdc-snackbar__surface {
+  background: var(--es-danger) !important;
+}
+
+/* Contraste y coherencia visual de los componentes compartidos */
+:root {
+  color-scheme: light;
+}
+
+.mat-mdc-card {
+  color: #161d46;
+  border-color: #e5e7eb;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 18px rgba(20, 27, 65, .055) !important;
+}
+
+.mat-mdc-table {
+  background: #fff;
+}
+
+.mat-mdc-header-cell {
+  color: #263765;
+  background: #f0f3f9;
+  font-weight: 700;
+}
+
+.mat-mdc-cell {
+  color: #34405b;
+}
+
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-label-text-color: #46516a;
+  --mdc-outlined-text-field-input-text-color: #161d46;
+}
+
+.mat-mdc-menu-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 30px rgba(20, 27, 65, .14) !important;
+}
+
+.mat-mdc-menu-item {
+  color: #26324f !important;
+}
+
+.mat-mdc-menu-item .mat-icon {
+  color: #52658f;
+}
+
+.mat-mdc-menu-item[disabled] {
+  opacity: .68;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid #8a79b0;
+  outline-offset: 2px;
+}
+
+/* Indicadores del calendario de reserva */
+.es-fecha-con-cupos .mat-calendar-body-cell-content { border: 1px solid #16a34a !important; }
+.es-fecha-sin-cupos .mat-calendar-body-cell-content { background: #fee2e2 !important; color: #991b1b !important; text-decoration: line-through; }

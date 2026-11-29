@@ -1,0 +1,40 @@
+<section class="es-page">
+  <div class="es-page-header">
+    <div>
+      <h1>Mi perfil</h1>
+      <p>Información de tu perfil de estudiante en EduSteam.</p>
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+  } @else if (!perfil()) {
+    <div class="es-empty es-card">No se encontró tu perfil de estudiante.</div>
+  } @else {
+    <div class="es-card es-profile-card">
+      <div class="es-profile-avatar">{{ perfil()!.nombreEstudiante.charAt(0) }}</div>
+      <div class="es-profile-info">
+        <h2>{{ perfil()!.nombreEstudiante }}</h2>
+        <span>{{ auth.usuario()?.correoElectronico }}</span>
+      </div>
+      <div class="es-profile-grid">
+        <div>
+          <mat-icon>school</mat-icon>
+          <div><strong>Nivel escolar</strong><span>{{ perfil()!.nivelEscolar }}</span></div>
+        </div>
+        <div>
+          <mat-icon>cake</mat-icon>
+          <div><strong>Edad</strong><span>{{ perfil()!.edad }} años</span></div>
+        </div>
+        <div>
+          <mat-icon>apartment</mat-icon>
+          <div><strong>Escuela</strong><span>{{ perfil()!.escuela || 'No especificada' }}</span></div>
+        </div>
+        <div>
+          <mat-icon>family_restroom</mat-icon>
+          <div><strong>Apoderado</strong><span>{{ perfil()!.nombrePadre || 'Sin apoderado asignado' }}</span></div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

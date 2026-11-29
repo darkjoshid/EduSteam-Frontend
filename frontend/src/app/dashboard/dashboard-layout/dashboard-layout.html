@@ -1,0 +1,93 @@
+<mat-sidenav-container class="es-shell" [class.es-shell-usuario]="auth.rol() !== 'ADMIN'">
+  @if (auth.rol() === 'ADMIN') {
+    <mat-sidenav
+      #sidenav
+      mode="side"
+      [opened]="sidenavAbierto()"
+      class="es-sidenav"
+    >
+      <a routerLink="/dashboard" class="es-sidenav-brand">
+        <span class="es-brand-mark">Edu<span>Steam</span></span>
+      </a>
+
+      <mat-nav-list>
+        @for (item of itemsMenu(); track item.ruta) {
+          <a
+            mat-list-item
+            [routerLink]="item.ruta"
+            routerLinkActive="es-active"
+            [routerLinkActiveOptions]="{ exact: false }"
+          >
+            <mat-icon matListItemIcon>{{ item.icono }}</mat-icon>
+            <span matListItemTitle>{{ item.etiqueta }}</span>
+          </a>
+        }
+      </mat-nav-list>
+
+      <div class="es-sidenav-footer">
+        <mat-divider />
+        <div class="es-sidenav-leyenda">Administración EduSteam</div>
+      </div>
+    </mat-sidenav>
+  }
+
+  <mat-sidenav-content>
+    @if (auth.rol() === 'ADMIN') {
+      <mat-toolbar class="es-toolbar es-toolbar-admin">
+        <button mat-icon-button (click)="sidenavAbierto.set(!sidenavAbierto())" aria-label="Abrir o cerrar menú">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="es-toolbar-title">Panel de {{ auth.usuario()?.nombreRol | titlecase }}</span>
+        <span class="es-spacer"></span>
+        <button mat-icon-button [matMenuTriggerFor]="menu" class="es-boton-avatar" aria-label="Abrir opciones de usuario">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+      </mat-toolbar>
+    } @else {
+      <header class="es-cabecera-usuario">
+        <div class="es-cabecera-superior">
+          <a routerLink="/dashboard" class="es-marca-usuario">Edu<span>Steam</span></a>
+          <div class="es-acciones-usuario">
+            <button mat-icon-button [matMenuTriggerFor]="menu" class="es-boton-avatar" aria-label="Abrir opciones de usuario">
+              <mat-icon>account_circle</mat-icon>
+            </button>
+          </div>
+        </div>
+        <nav class="es-menu-horizontal" aria-label="Navegación del panel">
+          @for (item of itemsMenu(); track item.ruta) {
+            <a
+              [routerLink]="item.ruta"
+              routerLinkActive="es-pestana-activa"
+              [routerLinkActiveOptions]="{ exact: false }"
+              class="es-enlace-horizontal"
+            >
+              <mat-icon>{{ item.icono }}</mat-icon>
+              <span>{{ item.etiqueta }}</span>
+            </a>
+          }
+        </nav>
+      </header>
+    }
+
+    <mat-menu #menu="matMenu">
+      <div class="es-menu-user">
+        <strong>{{ auth.usuario()?.nombreCompleto }}</strong>
+        <span>{{ auth.usuario()?.correoElectronico }}</span>
+      </div>
+      <mat-divider />
+      <button mat-menu-item routerLink="/dashboard/mi-perfil">
+        <mat-icon>person</mat-icon>
+        Mi perfil
+      </button>
+      <mat-divider />
+      <button mat-menu-item (click)="cerrarSesion()">
+        <mat-icon>logout</mat-icon>
+        Cerrar sesión
+      </button>
+    </mat-menu>
+
+    <main class="es-contenido-panel">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  color: #141b41;
+  background-color: #ffffff;
+}
+
+.es-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.es-hero {
+  background-color: #ffffff;
+  padding: 48px 0 36px;
+}
+
+.es-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.es-eyebrow {
+  display: inline-block;
+  background-color: #f3f4f8;
+  color: #4b538a;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.es-hero-copy h1 {
+  font-family: 'Lora', Georgia, serif;
+  color: #4b538a;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+
+.es-h1-sm {
+  font-size: 38px;
+  font-weight: 600;
+}
+
+.es-h1-lg {
+  font-size: 72px;
+  font-weight: 700;
+  margin: 2px 0 6px;
+}
+
+.es-h1-md {
+  font-size: 56px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.es-hero-copy p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #6b7280;
+  max-width: 390px;
+  margin: 0 0 18px;
+}
+
+.es-social-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.es-stars {
+  color: #f59e0b;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.es-hero-media {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.es-hero-img-wrap {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(20, 27, 65, 0.08);
+  aspect-ratio: 16 / 10;
+}
+
+.es-hero-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.es-hero-cta-wrap {
+  margin-top: 22px;
+}
+
+.es-btn-purple {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #7c6ba0;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.es-btn-purple:hover {
+  background-color: #68578c;
+  transform: translateY(-1px);
+}
+
+.es-btn-purple mat-icon {
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
+}
+
+.es-stats {
+  padding: 20px 0 56px;
+  background-color: #ffffff;
+}
+
+.es-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.es-stat-box {
+  background-color: #e6e7e9;
+  border-radius: 10px;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  min-height: 110px;
+}
+
+.es-stat-stars {
+  color: #111827;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.es-stat-box mat-icon {
+  color: #3f5185;
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.es-stat-box span:last-child {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #374151;
+  max-width: 170px;
+  line-height: 1.4;
+}
+
+.es-section-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.es-pill-badge {
+  display: inline-block;
+  background-color: #f3f4f8;
+  color: #4b538a;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.es-section-header h2 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2c3563;
+  margin: 0 0 10px;
+}
+
+.es-section-sub {
+  font-size: 14.5px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.es-features {
+  padding: 48px 0 64px;
+  background-color: #ffffff;
+}
+
+.es-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.es-feature-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 26px 22px;
+  transition: box-shadow 0.2s ease;
+}
+
+.es-feature-card:hover {
+  box-shadow: 0 10px 28px rgba(20, 27, 65, 0.06);
+}
+
+.es-feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: #eef0f8;
+  color: #4b538a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.es-feature-card h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #141b41;
+  margin: 0 0 8px;
+}
+
+.es-feature-card p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #6b7280;
+  margin: 0;
+}
+
+.es-testimonials {
+  padding: 56px 0 80px;
+  background-color: #ffffff;
+}
+
+.es-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.es-testimonial-card {
+  background-color: #ffffff;
+  border: 1px solid #eceef2;
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-shadow: 0 6px 24px rgba(17, 24, 39, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.es-quote-mark {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  line-height: 1;
+  color: #d1d5db;
+  margin-bottom: 6px;
+}
+
+.es-testimonial-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 12px 0 20px;
+  flex: 1;
+}
+
+.es-testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.es-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #6b75a8;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.es-testimonial-author strong {
+  display: block;
+  font-size: 13px;
+  color: #1f2937;
+}
+
+.es-testimonial-author span {
+  display: block;
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+@media (max-width: 960px) {
+  .es-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .es-hero-media {
+    align-items: stretch;
+  }
+  .es-stats-grid,
+  .es-features-grid,
+  .es-testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .es-h1-sm {
+    font-size: 28px;
+  }
+  .es-h1-lg {
+    font-size: 52px;
+  }
+  .es-h1-md {
+    font-size: 40px;
+  }
+  .es-stats-grid,
+  .es-features-grid,
+  .es-testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,59 @@
+<section class="es-page">
+  <div class="es-page-header">
+    <div>
+      <h1>Padres / Apoderados</h1>
+      <p>Perfiles de padres registrados en la plataforma.</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="abrirFormulario(null)">
+      <mat-icon>add</mat-icon>
+      Nuevo padre
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+  } @else {
+    <div class="es-card es-table-wrap">
+      <table mat-table [dataSource]="padres()">
+        <ng-container matColumnDef="nombrePadre">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let p">{{ p.nombrePadre }}</td>
+        </ng-container>
+        <ng-container matColumnDef="relacionConEstudiante">
+          <th mat-header-cell *matHeaderCellDef>Relación</th>
+          <td mat-cell *matCellDef="let p">{{ p.relacionConEstudiante || '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="contactoEmergencia">
+          <th mat-header-cell *matHeaderCellDef>Contacto</th>
+          <td mat-cell *matCellDef="let p">{{ p.contactoEmergencia || '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let p">
+            <mat-chip-set>
+              <mat-chip [class]="p.estado === 1 ? 'es-chip-ok' : 'es-chip-off'">
+                {{ p.estado === 1 ? 'Activo' : 'Inactivo' }}
+              </mat-chip>
+            </mat-chip-set>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let p">
+            <button mat-icon-button matTooltip="Editar" (click)="abrirFormulario(p)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Eliminar" (click)="eliminar(p)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+      </table>
+      @if (padres().length === 0) {
+        <div class="es-empty">No hay padres registrados.</div>
+      }
+    </div>
+  }
+</section>

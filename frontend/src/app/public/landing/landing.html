@@ -1,0 +1,114 @@
+<section class="es-hero">
+  <div class="es-container es-hero-grid">
+    <div class="es-hero-copy">
+      <span class="es-eyebrow">✦ Tutorías personalizadas</span>
+      <h1>
+        <span class="es-h1-sm">LA FORMA MÁS</span>
+        <span class="es-h1-lg">FÁCIL</span>
+        <span class="es-h1-sm">DE ENCONTRAR</span>
+        <span class="es-h1-md">TU TUTOR</span>
+      </h1>
+      <p>
+        Conecta con tutores verificados y aprende a tu ritmo, cuando lo necesites.
+      </p>
+
+      <div class="es-social-proof">
+        <span class="es-stars">★★★★★</span>
+        <span>+5000 Usuarios en la plataforma</span>
+      </div>
+    </div>
+
+    <div class="es-hero-media">
+      <div class="es-hero-img-wrap">
+        <img
+          src="https://unsplash.com"
+          alt="Estudiante tomando tutoría online"
+        />
+      </div>
+      <div class="es-hero-cta-wrap">
+        <a routerLink="/tutores" class="es-btn-purple">
+          Encontrar Profesor <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="es-stats">
+  <div class="es-container es-stats-grid">
+    <div class="es-stat-box">
+      <span class="es-stat-stars">★★★★★</span>
+      <span>4.8/5 en satisfacción de estudiantes</span>
+    </div>
+    <div class="es-stat-box">
+      <mat-icon>school</mat-icon>
+      <span>+1000 estudiantes ayudados</span>
+    </div>
+    <div class="es-stat-box">
+      <mat-icon>co_present</mat-icon>
+      <span>+500 tutores verificados</span>
+    </div>
+    <div class="es-stat-box">
+      <mat-icon>videocam</mat-icon>
+      <span>Miles de clases realizadas</span>
+    </div>
+  </div>
+</section>
+
+<section class="es-features" id="funciones">
+  <div class="es-container">
+    <div class="es-section-header">
+      <span class="es-pill-badge">✦ Plataforma integral</span>
+      <h2>Todo lo que necesitas en un solo lugar</h2>
+    </div>
+    <div class="es-features-grid">
+      <div class="es-feature-card">
+        <div class="es-feature-icon"><mat-icon>search</mat-icon></div>
+        <h3>Busca por materia y nivel</h3>
+        <p>Filtra tutores por asignatura y nivel escolar para encontrar el acompañamiento exacto que necesitas.</p>
+      </div>
+      <div class="es-feature-card">
+        <div class="es-feature-icon"><mat-icon>event_available</mat-icon></div>
+        <h3>Reserva sesiones en minutos</h3>
+        <p>Programa, confirma o cancela tus sesiones de tutoría y mantén el control de tu calendario académico.</p>
+      </div>
+      <div class="es-feature-card">
+        <div class="es-feature-icon"><mat-icon>trending_up</mat-icon></div>
+        <h3>Sigue tu progreso académico</h3>
+        <p>Consulta tus calificaciones y notas de avance registradas por tus tutores en cada asignatura.</p>
+      </div>
+      <div class="es-feature-card">
+        <div class="es-feature-icon"><mat-icon>family_restroom</mat-icon></div>
+        <h3>Pensado para familias</h3>
+        <p>Los padres pueden acompañar el proceso de sus hijos: sesiones, tutores y avance académico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="es-testimonials" id="nosotros">
+  <div class="es-container">
+    <div class="es-section-header">
+      <span class="es-pill-badge">✦ Confianza real</span>
+      <h2>Lo que dicen nuestros estudiantes</h2>
+      <p class="es-section-sub">Miles de estudiantes ya mejoraron sus notas con EduSteam</p>
+    </div>
+
+    <div class="es-testimonials-grid">
+      @for (t of testimonios; track t.nombre) {
+        <div class="es-testimonial-card">
+          <div class="es-quote-mark">“</div>
+          <span class="es-stars">★★★★★</span>
+          <p class="es-testimonial-text">{{ t.texto }}</p>
+          <div class="es-testimonial-author">
+            <div class="es-avatar">{{ t.nombre.slice(0, 2).toUpperCase() }}</div>
+            <div>
+              <strong>{{ t.nombre }}</strong>
+              <span>{{ t.universidad }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

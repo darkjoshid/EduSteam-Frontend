@@ -1,0 +1,55 @@
+<section class="es-page">
+  <div class="es-page-header">
+    <div>
+      <h1>Roles</h1>
+      <p>Gestiona los roles disponibles en el sistema.</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="abrirFormulario(null)">
+      <mat-icon>add</mat-icon>
+      Nuevo rol
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+  } @else {
+    <div class="es-card es-table-wrap">
+      <table mat-table [dataSource]="roles()">
+        <ng-container matColumnDef="nombreRol">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let r">{{ r.nombreRol }}</td>
+        </ng-container>
+        <ng-container matColumnDef="descripcionRol">
+          <th mat-header-cell *matHeaderCellDef>Descripción</th>
+          <td mat-cell *matCellDef="let r">{{ r.descripcionRol || '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let r">
+            <mat-chip-set>
+              <mat-chip [class]="r.estado === 1 ? 'es-chip-ok' : 'es-chip-off'">
+                {{ r.estado === 1 ? 'Activo' : 'Inactivo' }}
+              </mat-chip>
+            </mat-chip-set>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let r">
+            <button mat-icon-button matTooltip="Editar" (click)="abrirFormulario(r)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Eliminar" (click)="eliminar(r)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+      </table>
+      @if (roles().length === 0) {
+        <div class="es-empty">No hay roles registrados.</div>
+      }
+    </div>
+  }
+</section>

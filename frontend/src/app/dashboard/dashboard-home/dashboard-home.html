@@ -1,0 +1,59 @@
+<section class="es-dash-shell">
+  <div class="es-dash-container">
+    <header class="es-inicio-cabecera">
+      <p class="es-inicio-saludo">Panel de control</p>
+      <h1>Bienvenido, {{ auth.usuario()?.nombreCompleto }}</h1>
+      <p>Consulta el resumen de tu actividad en EduSteam.</p>
+    </header>
+
+    @if (cargando()) {
+      <div class="es-cargando-inicio" aria-label="Cargando información">
+        <mat-spinner diameter="36" />
+      </div>
+    } @else {
+      @if (auth.rol() === 'ADMIN') {
+        @if (statsAdmin(); as estadisticas) {
+        <section class="es-stats-cards" aria-label="Resumen general">
+          <mat-card class="es-stat-card">
+            <mat-icon>group</mat-icon>
+            <div><strong>{{ estadisticas.usuarios }}</strong><span>Usuarios registrados</span></div>
+          </mat-card>
+          <mat-card class="es-stat-card">
+            <mat-icon>menu_book</mat-icon>
+            <div><strong>{{ estadisticas.tutores }}</strong><span>Tutores registrados</span></div>
+          </mat-card>
+          <mat-card class="es-stat-card">
+            <mat-icon>school</mat-icon>
+            <div><strong>{{ estadisticas.estudiantes }}</strong><span>Estudiantes registrados</span></div>
+          </mat-card>
+          <mat-card class="es-stat-card">
+            <mat-icon>event</mat-icon>
+            <div><strong>{{ estadisticas.sesiones }}</strong><span>Sesiones registradas</span></div>
+          </mat-card>
+        </section>
+        }
+      }
+
+      @if (auth.rol() !== 'ADMIN') {
+        <h2 class="es-section-title">Próximas sesiones</h2>
+        @if (proximasSesiones().length > 0) {
+          <section class="es-sesiones-grid">
+            @for (sesion of proximasSesiones(); track sesion.idSesion) {
+              <mat-card class="es-sesion-card">
+                <div class="es-sesion-fecha">
+                  <mat-icon>calendar_today</mat-icon>
+                  <span>{{ sesion.fechaSesion }} · {{ sesion.horaInicio }} - {{ sesion.horaFin }}</span>
+                </div>
+                <strong>{{ sesion.nombreAsignatura }}</strong>
+                <span>{{ auth.rol() === 'TUTOR' ? sesion.nombreEstudiante : sesion.nombreTutor }}</span>
+                <span class="es-badge">{{ sesion.estadoSesion }}</span>
+              </mat-card>
+            }
+          </section>
+        } @else {
+          <p class="es-sin-sesiones">No tienes próximas sesiones registradas.</p>
+        }
+      }
+    }
+  </div>
+</section>

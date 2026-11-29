@@ -1,0 +1,59 @@
+<section class="es-page">
+  <div class="es-page-header">
+    <div>
+      <h1>Asignaturas</h1>
+      <p>Catálogo de asignaturas dictadas por los tutores.</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="abrirFormulario(null)">
+      <mat-icon>add</mat-icon>
+      Nueva asignatura
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <div class="es-spinner-overlay"><mat-spinner diameter="36" /></div>
+  } @else {
+    <div class="es-card es-table-wrap">
+      <table mat-table [dataSource]="asignaturas()">
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Asignatura</th>
+          <td mat-cell *matCellDef="let a">{{ a.nombre }}</td>
+        </ng-container>
+        <ng-container matColumnDef="nombreTutor">
+          <th mat-header-cell *matHeaderCellDef>Tutor</th>
+          <td mat-cell *matCellDef="let a">{{ a.nombreTutor }}</td>
+        </ng-container>
+        <ng-container matColumnDef="nivel">
+          <th mat-header-cell *matHeaderCellDef>Nivel</th>
+          <td mat-cell *matCellDef="let a">{{ a.nivel }}</td>
+        </ng-container>
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let a">
+            <mat-chip-set>
+              <mat-chip [class]="a.estado === 1 ? 'es-chip-ok' : 'es-chip-off'">
+                {{ a.estado === 1 ? 'Activa' : 'Inactiva' }}
+              </mat-chip>
+            </mat-chip-set>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let a">
+            <button mat-icon-button matTooltip="Editar" (click)="abrirFormulario(a)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Eliminar" (click)="eliminar(a)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+      </table>
+      @if (asignaturas().length === 0) {
+        <div class="es-empty">No hay asignaturas registradas.</div>
+      }
+    </div>
+  }
+</section>

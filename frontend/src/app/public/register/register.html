@@ -1,0 +1,257 @@
+<section class="es-auth-page">
+  <header class="es-auth-topbar">
+    <a routerLink="/" class="es-topbar-brand">
+      <mat-icon class="es-brain-logo">psychology</mat-icon>
+      <span>EduSteam</span>
+    </a>
+  </header>
+
+  <div class="es-auth-split">
+    <aside class="es-auth-left">
+      <div class="es-left-badge">
+        <mat-icon>psychology</mat-icon>
+      </div>
+      <h2>Únete a EduSteam</h2>
+      <p>
+        Crea tu cuenta para conectar con tutores expertos, gestionar sesiones y potenciar el aprendizaje.
+      </p>
+      <a routerLink="/login" class="es-left-btn">YA TENGO CUENTA</a>
+    </aside>
+
+    <main class="es-auth-right">
+      <div class="es-form-box">
+        <h1>Crea tu cuenta</h1>
+        <p class="es-auth-sub">Elige tu perfil y completa tus datos para comenzar</p>
+
+        <div class="es-role-selector">
+          <button
+            type="button"
+            class="es-role-btn"
+            [class.active]="rolSeleccionado() === 'ESTUDIANTE'"
+            (click)="seleccionarRol('ESTUDIANTE')"
+          >
+            <mat-icon>school</mat-icon>
+            <span>ESTUDIANTE</span>
+          </button>
+
+          <button
+            type="button"
+            class="es-role-btn"
+            [class.active]="rolSeleccionado() === 'TUTOR'"
+            (click)="seleccionarRol('TUTOR')"
+          >
+            <mat-icon>menu_book</mat-icon>
+            <span>TUTOR</span>
+          </button>
+
+          <button
+            type="button"
+            class="es-role-btn"
+            [class.active]="rolSeleccionado() === 'PADRE'"
+            (click)="seleccionarRol('PADRE')"
+          >
+            <mat-icon>family_restroom</mat-icon>
+            <span>PADRE</span>
+          </button>
+        </div>
+
+        <form [formGroup]="formulario" (ngSubmit)="enviar()">
+          <div class="es-form-grid">
+            <div class="es-field-group">
+              <label class="es-label" for="regNombre">NOMBRES</label>
+              <div class="es-dark-input-wrap">
+                <input id="regNombre" type="text" formControlName="nombre" maxlength="80" aria-label="Nombres" [attr.aria-invalid]="formulario.controls.nombre.invalid && formulario.controls.nombre.touched" />
+              </div>
+              @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+                <p class="es-mensaje-validacion" role="alert">Ingresa tus nombres (máximo 80 caracteres).</p>
+              }
+            </div>
+
+            <div class="es-field-group">
+              <label class="es-label" for="regApellido">APELLIDOS</label>
+              <div class="es-dark-input-wrap">
+                <input id="regApellido" type="text" formControlName="apellido" maxlength="80" aria-label="Apellidos" [attr.aria-invalid]="formulario.controls.apellido.invalid && formulario.controls.apellido.touched" />
+              </div>
+              @if (formulario.controls.apellido.touched && formulario.controls.apellido.invalid) {
+                <p class="es-mensaje-validacion" role="alert">Ingresa tus apellidos (máximo 80 caracteres).</p>
+              }
+            </div>
+
+            <div class="es-field-group es-full">
+              <label class="es-label" for="regCorreo">CORREO ELECTRÓNICO</label>
+              <div class="es-dark-input-wrap">
+                <input id="regCorreo" type="email" formControlName="correoElectronico" maxlength="120" aria-label="Correo electrónico" [attr.aria-invalid]="formulario.controls.correoElectronico.invalid && formulario.controls.correoElectronico.touched" />
+              </div>
+              @if (formulario.controls.correoElectronico.touched && formulario.controls.correoElectronico.invalid) {
+                <p class="es-mensaje-validacion" role="alert">
+                  @if (formulario.controls.correoElectronico.hasError('required')) { Ingresa tu correo electrónico. }
+                  @else if (formulario.controls.correoElectronico.hasError('email')) { Ingresa un correo electrónico válido. }
+                  @else { El correo no debe superar los 120 caracteres. }
+                </p>
+              }
+            </div>
+
+            <div class="es-field-group es-full">
+              <label class="es-label" for="regUsuario">USUARIO</label>
+              <div class="es-dark-input-wrap">
+                <input id="regUsuario" type="text" formControlName="nombreUsuario" maxlength="50" aria-label="Nombre de usuario" [attr.aria-invalid]="formulario.controls.nombreUsuario.invalid && formulario.controls.nombreUsuario.touched" />
+              </div>
+              @if (formulario.controls.nombreUsuario.touched && formulario.controls.nombreUsuario.invalid) {
+                <p class="es-mensaje-validacion" role="alert">El nombre de usuario es obligatorio y no debe superar los 50 caracteres.</p>
+              }
+            </div>
+
+            <div class="es-field-group">
+              <label class="es-label" for="regClave">CONTRASEÑA (MÍN. 8 CARACTERES)</label>
+              <div class="es-dark-input-wrap">
+                <input
+                  id="regClave"
+                  [type]="ocultarClave() ? 'password' : 'text'"
+                  formControlName="contrasenia"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="es-eye-btn"
+                  (click)="ocultarClave.set(!ocultarClave())"
+                  [attr.aria-label]="ocultarClave() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+                >
+                  <mat-icon>{{ ocultarClave() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+              </div>
+              @if (formulario.controls.contrasenia.touched && formulario.controls.contrasenia.invalid) {
+                <p class="es-mensaje-validacion" role="alert">
+                  @if (formulario.controls.contrasenia.hasError('required')) { La contraseña es obligatoria. }
+                  @else if (formulario.controls.contrasenia.hasError('minlength')) { La contraseña debe tener al menos 8 caracteres. }
+                  @else { La contraseña no debe superar los 60 caracteres. }
+                </p>
+              }
+            </div>
+
+            <div class="es-field-group">
+              <label class="es-label" for="regConfirmar">REPETIR CONTRASEÑA</label>
+              <div class="es-dark-input-wrap">
+                <input
+                  id="regConfirmar"
+                  [type]="ocultarConfirmacion() ? 'password' : 'text'"
+                  formControlName="confirmarContrasenia"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="es-eye-btn"
+                  (click)="ocultarConfirmacion.set(!ocultarConfirmacion())"
+                  [attr.aria-label]="ocultarConfirmacion() ? 'Mostrar confirmación' : 'Ocultar confirmación'"
+                >
+                  <mat-icon>{{ ocultarConfirmacion() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+              </div>
+              @if (formulario.controls.confirmarContrasenia.touched && formulario.controls.confirmarContrasenia.hasError('required')) {
+                <p class="es-mensaje-validacion" role="alert">Confirma tu contraseña.</p>
+              }
+            </div>
+
+            @if (formulario.hasError('passwordMismatch') && formulario.get('confirmarContrasenia')?.touched) {
+              <p class="es-password-mismatch es-full" role="alert">
+                Las contraseñas no coinciden. Comprueba que ambas sean iguales.
+              </p>
+            } @else if (formulario.get('confirmarContrasenia')?.value && !formulario.hasError('passwordMismatch')) {
+              <p class="es-password-match es-full">
+                Las contraseñas coinciden.
+              </p>
+            }
+
+            @if (rolSeleccionado() === 'ESTUDIANTE') {
+              <div class="es-field-group">
+                <label class="es-label" for="regNivel">NIVEL ESCOLAR (1-12)</label>
+                <div class="es-dark-input-wrap">
+                  <input id="regNivel" type="number" formControlName="nivelEscolar" min="1" max="12" aria-label="Nivel escolar" />
+                </div>
+                @if (formulario.controls.nivelEscolar.touched && formulario.controls.nivelEscolar.invalid) {
+                  <p class="es-mensaje-validacion" role="alert">El nivel escolar debe estar entre 1 y 12.</p>
+                }
+              </div>
+
+              <div class="es-field-group">
+                <label class="es-label" for="regEdad">EDAD</label>
+                <div class="es-dark-input-wrap">
+                  <input id="regEdad" type="number" formControlName="edad" min="3" max="25" aria-label="Edad" />
+                </div>
+                @if (formulario.controls.edad.touched && formulario.controls.edad.invalid) {
+                  <p class="es-mensaje-validacion" role="alert">La edad debe estar entre 3 y 25 años.</p>
+                }
+              </div>
+
+              <div class="es-field-group es-full">
+                <label class="es-label" for="regEscuela">ESCUELA (OPCIONAL)</label>
+                <div class="es-dark-input-wrap">
+                  <input id="regEscuela" type="text" formControlName="escuela" aria-label="Escuela" />
+                </div>
+              </div>
+            }
+
+            @if (rolSeleccionado() === 'TUTOR') {
+              <div class="es-field-group es-full">
+                <label class="es-label" for="regExp">AÑOS DE EXPERIENCIA</label>
+                <div class="es-dark-input-wrap">
+                  <input id="regExp" type="number" formControlName="aniosExperiencia" min="0" max="60" aria-label="Años de experiencia" />
+                </div>
+                @if (formulario.controls.aniosExperiencia.touched && formulario.controls.aniosExperiencia.invalid) {
+                  <p class="es-mensaje-validacion" role="alert">Los años de experiencia deben estar entre 0 y 60.</p>
+                }
+              </div>
+
+              <div class="es-field-group es-full">
+                <label class="es-label" for="regBio">BIOGRAFÍA (OPCIONAL)</label>
+                <div class="es-dark-textarea-wrap">
+                  <textarea id="regBio" rows="2" formControlName="biografia" aria-label="Biografía"></textarea>
+                </div>
+              </div>
+            }
+
+            @if (rolSeleccionado() === 'PADRE') {
+              <div class="es-field-group">
+                <label class="es-label" for="regRelacion">RELACIÓN CON EL ESTUDIANTE</label>
+                <div class="es-dark-input-wrap">
+                  <input id="regRelacion" type="text" formControlName="relacionConEstudiante" placeholder="Madre, Padre, Tutor..." aria-label="Relación con el estudiante" />
+                </div>
+              </div>
+
+              <div class="es-field-group">
+                <label class="es-label" for="regEmergencia">CONTACTO DE EMERGENCIA</label>
+                <div class="es-dark-input-wrap">
+                  <input id="regEmergencia" type="text" formControlName="contactoEmergencia" aria-label="Contacto de emergencia" />
+                </div>
+              </div>
+
+              <div class="es-field-group es-full">
+                <label class="es-label" for="regDireccion">DIRECCIÓN (OPCIONAL)</label>
+                <div class="es-dark-input-wrap">
+                  <input id="regDireccion" type="text" formControlName="direccion" aria-label="Dirección" />
+                </div>
+              </div>
+            }
+          </div>
+
+          @if (errorRegistro()) {
+            <p class="es-error-servidor" role="alert">{{ errorRegistro() }}</p>
+          }
+          <div class="es-submit-wrap">
+            <button type="submit" class="es-btn-ingresar" [disabled]="cargando()">
+              @if (cargando()) {
+                <mat-spinner diameter="20" />
+              } @else {
+                CREAR CUENTA
+              }
+            </button>
+          </div>
+        </form>
+
+        <p class="es-auth-switch">
+          ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+        </p>
+        <a routerLink="/" class="es-volver-inicio">← Volver al inicio</a>
+      </div>
+    </main>
+  </div>
+</section>
